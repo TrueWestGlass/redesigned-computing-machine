@@ -698,17 +698,10 @@ fetch(EP,{method:"POST",headers:{"Content-Type":"application/json","Accept":"app
 rqF().querySelectorAll('input[name="rqtype"]').forEach(function(r){r.checked=r.value===t});rqF().querySelector('input[name="reach"][value="Call me"]').checked=true;rqGo(0,false);
 rqSay("Thanks, your request is in. We’ll be in touch within one business day. For emergencies, call 778-302-4774.","ok")})
 .catch(function(err){if(err&&err.activate){rqSay("Almost set up: an activation email was just sent to "+TO+". Click Activate Form in it, then send this request again.","err");return}
-try{console.warn("Request form error:",err&&err.reason?err.reason:err)}catch(x){}
-/* fallback: send the same details as a normal form post, which comes back to this page */
-try{rqSay("Sending…");var pf=document.createElement("form");pf.method="POST";pf.action="https://formsubmit.co/"+TO;pf.style.display="none";
-var nx=location.href.split("#")[0].split("?")[0]+"?sent=1#"+(t==="service"?"service":"quote");var dd=Object.assign({},d,{_next:nx});
-Object.keys(dd).forEach(function(k){var i=document.createElement("input");i.type="hidden";i.name=k;i.value=dd[k]==null?"":String(dd[k]);pf.appendChild(i)});
-document.body.appendChild(pf);pf.submit();return}catch(x){}
-rqSay("Your request didn’t send. Please try again, call 778-302-4774, or email "+TO+".","err")})
+try{console.warn("Request form error:",err&&err.reason?err.reason:err)}catch(x){}rqSay("Your request didn’t send. Please try again, call 778-302-4774, or email "+TO+".","err")})
 .then(function(){btn.disabled=false})});
-f.querySelector('input[name="reach"][value="Call me"]').checked=true;rqReady=true;
-})();
-setType();route();if(/[?&]sent=1/.test(location.search)){rqSay("Thanks, your request is in. We’ll be in touch within one business day. For emergencies, call 778-302-4774.","ok");try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}}
+f.querySelector('input[name="reach"][value="Call me"]').checked=true;rqReady=true})();
+setType();route();
 
 (function(){var P={single:{n:"Single slide",w:[84,108],d:'36″ – 48″ (914 – 1219 mm)',b:{FSL:42.375,FBO:null}},bi:{n:"Bi-part",w:[120,216],d:'48″ – 96″ (1219 – 2438 mm)',b:{FSL:51.375,FBO:54.375}}};
 var st={type:"single",style:"FSL"},W=document.getElementById("plW");if(!W)return;

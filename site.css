@@ -291,3 +291,5 @@ footer{background:var(--ink);color:var(--ink-muted);padding:0;text-align:left;fo
  .gd .noprint,.gd figure{display:none}
  .ck{page-break-inside:avoid}
 }
+.tw-ft .soc{margin-top:14px}
+.tw-ft .soc a{display:inline-block;text-decoration:underline;text-underline-offset:3px}

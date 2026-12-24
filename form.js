@@ -41,6 +41,17 @@ f.addEventListener("input",function(e){if(e.target.closest("label"))rqMark(e.tar
 g("rq-back").addEventListener("click",function(){rqGo(rqStep-1,true)});
 g("rq-other-next").addEventListener("click",rqNextCity);
 var TO=["coastalautomaticsolutions","gmail.com"].join(String.fromCharCode(64)),EP="https://formsubmit.co/ajax/"+TO,EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,btn=g("rqBtn");
+/* Requests go to the FieldApp first, which emails the office. If it can't be reached, or couldn't send that
+   email, the request also goes by email through FormSubmit as before, so none are lost. */
+var APP="https://app.coastalautomatics.com/api/website/36c612bc-4f95-4427-aa17-30816f3029e1";
+function rqId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return"xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g,function(){return Math.floor(Math.random()*16).toString(16)})}
+var rqSend=rqId();
+function rqToApp(a){return new Promise(function(done){var timer=setTimeout(function(){done("no")},12000);
+fetch(APP,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a)})
+.then(function(r){return r.ok?r.json():{}}).then(function(j){done(j.ok?(j.notified?"told":"saved"):"no")})
+.catch(function(){done("no")}).then(function(){clearTimeout(timer)})})}
+function rqByEmail(d){return fetch(EP,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){var m=String(j.message||"");if(/activat/i.test(m))throw{activate:true};if(!r.ok||String(j.success)==="false")throw{reason:m||("status "+r.status)}})})}
 f.addEventListener("submit",function(e){e.preventDefault();if(f.elements._honey&&f.elements._honey.value)return;
 var t=rqT(),flow=RQ_FLOW[t],need={"rs-door":"door","rs-count":"count","rs-issue":"issue","rs-urgency":"urgency"};
 for(var i=1;i<flow.length-1;i++){var id=flow[i];if(id==="rs-city"?!rqCity():!rqPick(need[id])){rqGo(i,true);rqMark(g(id),true);rqSay("Please answer this question.","err");return}}
@@ -57,9 +68,10 @@ d["City"]=rqCity();d["Contact by"]=reach;d["Name"]=nm.value.trim();d["Phone"]=re
 d["Details"]=(f.querySelector("textarea").value.trim()||"-");
 d._subject=RQ[t].s+" – "+rqCity()+" – Coastal Automatic Solutions website";d._template="table";d._captcha="false";if(reach==="Email me")d._replyto=em.value.trim();
 btn.disabled=true;rqSay("Sending…");
-fetch(EP,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)})
-.then(function(r){return r.json().catch(function(){return{}}).then(function(j){var m=String(j.message||"");if(/activat/i.test(m))throw{activate:true};if(!r.ok||String(j.success)==="false")throw{reason:m||("status "+r.status)}})})
-.then(function(){f.reset();f.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});g("rqType").value=t;
+rqToApp({id:rqSend,kind:t,name:nm.value.trim(),phone:reach==="Email me"?"":ph.value.trim(),email:reach==="Email me"?em.value.trim():"",reach:reach,city:rqCity(),address:t==="service"?ad.value.trim():"",
+door:t==="quote"?rqPick("door"):"",count:t==="quote"?rqPick("count"):"",issue:t==="service"?rqPick("issue"):"",urgency:t==="service"?rqPick("urgency"):"",details:f.querySelector("textarea").value.trim()})
+.then(function(got){if(got==="told")return;return rqByEmail(d).catch(function(err){if(got!=="saved")throw err})})
+.then(function(){rqSend=rqId();f.reset();f.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});g("rqType").value=t;
 f.querySelectorAll('input[name="rqtype"]').forEach(function(r){r.checked=r.value===t});f.querySelector('input[name="reach"][value="Call me"]').checked=true;rqGo(0,false);
 rqSay("Thanks, your request is in. We’ll be in touch within one business day. For emergencies, call 778-302-4774.","ok")})
 .catch(function(err){if(err&&err.activate){rqSay("Almost set up: an activation email was just sent to "+TO+". Click Activate Form in it, then send this request again.","err");return}

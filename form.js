@@ -86,5 +86,7 @@ if(!RQ[q])q="quote";g("rqType").value=q;
 f.querySelectorAll('input[name="rqtype"]').forEach(function(r){r.checked=r.value===q});
 var ta=f.querySelector("textarea"),pre="";try{pre=sessionStorage.getItem("plannerText")||"";sessionStorage.removeItem("plannerText")}catch(x){}
 if(pre&&ta)ta.value=pre;
-rqGo((q!=="quote"||pre)?1:0,false);
+/* a planner has already answered "what kind of door" */
+var made=/^Swing/.test(pre)?"Swing":/^(Sliding|Telescopic)/.test(pre)?"Sliding":"",kind=made&&q==="quote"&&f.querySelector('input[name="door"][value="'+made+'"]');if(kind)kind.checked=true;
+rqGo(kind?2:(q!=="quote"||pre)?1:0,false);
 })();

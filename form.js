@@ -46,6 +46,8 @@ var TO=["coastalautomaticsolutions","gmail.com"].join(String.fromCharCode(64)),E
 var APP="https://app.coastalautomatics.com/api/website/36c612bc-4f95-4427-aa17-30816f3029e1";
 function rqId(){if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();return"xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g,function(){return Math.floor(Math.random()*16).toString(16)})}
 var rqSend=rqId();
+/* Tells Google Analytics that a request went through, and nothing about who sent it. It must never stop the form. */
+function rqCount(){try{if(window.gtag)gtag("event","generate_lead")}catch(x){}}
 function rqToApp(a){return new Promise(function(done){var timer=setTimeout(function(){done("no")},12000);
 fetch(APP,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a)})
 .then(function(r){return r.ok?r.json():{}}).then(function(j){done(j.ok?(j.notified?"told":"saved"):"no")})
@@ -71,7 +73,7 @@ btn.disabled=true;rqSay("Sending…");
 rqToApp({id:rqSend,kind:t,name:nm.value.trim(),phone:reach==="Email me"?"":ph.value.trim(),email:reach==="Email me"?em.value.trim():"",reach:reach,city:rqCity(),address:t==="service"?ad.value.trim():"",
 door:t==="quote"?rqPick("door"):"",count:t==="quote"?rqPick("count"):"",issue:t==="service"?rqPick("issue"):"",urgency:t==="service"?rqPick("urgency"):"",details:f.querySelector("textarea").value.trim()})
 .then(function(got){if(got==="told")return;return rqByEmail(d).catch(function(err){if(got!=="saved")throw err})})
-.then(function(){rqSend=rqId();f.reset();f.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});g("rqType").value=t;
+.then(function(){rqCount();rqSend=rqId();f.reset();f.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad")});g("rqType").value=t;
 f.querySelectorAll('input[name="rqtype"]').forEach(function(r){r.checked=r.value===t});f.querySelector('input[name="reach"][value="Call me"]').checked=true;rqGo(0,false);
 rqSay("Thanks, your request is in. We’ll be in touch within one business day. For emergencies, call 778-302-4774.","ok")})
 .catch(function(err){if(err&&err.activate){rqSay("Almost set up: an activation email was just sent to "+TO+". Click Activate Form in it, then send this request again.","err");return}

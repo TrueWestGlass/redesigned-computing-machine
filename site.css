@@ -301,3 +301,6 @@ footer{background:var(--ink);color:var(--ink-muted);padding:0;text-align:left;fo
 .gd .cta a.btn{background:#fff;color:var(--ink);border:1px solid #fff;text-decoration:none;margin:0 6px 8px}
 .gd .cta a.btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
 .gd .cta p{margin:0 auto 22px;text-align:center}
+/* privacy */
+.priv{margin:14px 0 0;font-size:.88rem;color:var(--mute)}.priv a{color:inherit;text-decoration:underline}
+.tw-copy2 a{color:inherit;text-decoration:underline;text-underline-offset:3px}

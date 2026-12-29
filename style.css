@@ -65,6 +65,10 @@ main>h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:14px 0 12px}
 .pg-cta{margin:28px 0 0}
 .local{margin-top:36px;padding:22px 24px;background:var(--surface);border-left:4px solid var(--accent)}
 .local h2{font-size:1.3rem;margin:0 0 8px}.local p{margin:0;color:var(--mute);font-size:.98rem}
+.next{margin-top:44px;padding-top:28px;border-top:1px solid var(--border)}
+.next h2{font-size:1.4rem;margin:0 0 14px}
+.next ol{margin:0 0 16px;padding-left:22px}.next li{margin:0 0 8px}
+.next p{margin:0}.next ol,.next p{max-width:700px}
 .related{margin-top:44px;padding-top:28px;border-top:1px solid var(--border)}
 .related h2{font-size:1.4rem;margin:0 0 14px}
 .related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 24px}

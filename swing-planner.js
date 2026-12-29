@@ -84,13 +84,13 @@ var S=2.4,F=300,CX=210,INK="#052748",ACC="#2a7a8f";
 function R(x,y,w,h,f,more){return'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+f+'" '+(more||"")+"/>"}
 function T(x,y,t,a){return'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(a||"middle")+'">'+t+"</text>"}
 function L(x1,y1,x2,y2,c,w){return'<path d="M'+x1.toFixed(1)+" "+y1.toFixed(1)+"L"+x2.toFixed(1)+" "+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||1)+'" fill="none"/>'}
-var GLASS='<defs><linearGradient id="swG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f4f8"/><stop offset=".5" stop-color="#bfe0ea"/><stop offset="1" stop-color="#dceff5"/></linearGradient></defs>',WALL=R(-600,-100,1620,F+100,"#f3f6f9")+R(-600,F,1620,150,"#d5dee6")+L(-600,F,1020,F,INK,1.5);
+var GLASS='<defs><linearGradient id="swG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f7fb"/><stop offset=".42" stop-color="#b3dbe8"/><stop offset=".5" stop-color="#d3edf5"/><stop offset=".58" stop-color="#b3dbe8"/><stop offset="1" stop-color="#d9f0f7"/></linearGradient></defs>',WALL=R(-600,-100,1620,F+100,"#f3f6f9")+R(-600,F,1620,150,"#d5dee6")+L(-600,F,1020,F,INK,1.5);
 function leaf(x,w,h,hinge,fin){
 var y=F-h,s="",out='stroke="'+INK+'" stroke-opacity=".45" stroke-width="1"';
-if(st.mat==="alum"){s+=R(x,y,w,h,fin,out)+R(x+8,y+9,w-16,h-33,"url(#swG)",out)}
-else if(st.mat==="glass"){s+=R(x,y,w,h,"url(#swG)",out)+R(x,y,w,7,fin,out)+R(x,F-9,w,9,fin,out)}
+if(st.mat==="alum"){s+=R(x,y,w,h,fin,out)+R(x+8,y+9,w-16,h-33,"url(#swG) #cfe8f0",out)}
+else if(st.mat==="glass"){s+=R(x,y,w,h,"url(#swG) #cfe8f0",out)+R(x,y,w,7,fin,out)+R(x,F-9,w,9,fin,out)}
 else if(st.mat==="wood"){s+=R(x,y,w,h,"#b07d4f",out);for(var i=1;i<6;i++)s+='<path d="M'+(x+w*i/6).toFixed(1)+" "+(y+3)+"q"+(i%2?3:-3)+" "+(h/2).toFixed(0)+" 0 "+(h-6).toFixed(0)+'" stroke="#8a5d36" stroke-opacity=".55" fill="none"/>'}
-else{s+=R(x,y,w,h,"#8d9aa6",out)+(st.job==="wash"?"":R(hinge==="left"?x+w-30:x+14,y+28,16,58,"url(#swG)",out))}
+else{s+=R(x,y,w,h,"#8d9aa6",out)+(st.job==="wash"?"":R(hinge==="left"?x+w-30:x+14,y+28,16,58,"url(#swG) #cfe8f0",out))}
 var hx=hinge==="left"?x:x+w-3;if(st.mat!=="glass")[16,h/2-7,h-32].forEach(function(d){s+=R(hx,y+d,3,14,INK)});
 var px=hinge==="left"?x+w-13:x+9;
 s+=st.job==="wash"?R(px-1,F-94,6,17,"#eef3f7",out)+R(hinge==="left"?px-11:px+1,F-88,15,4,"#eef3f7",out):'<rect x="'+px+'" y="'+(F-122)+'" width="4" height="50" rx="2" fill="#eef3f7" '+out+"/>";

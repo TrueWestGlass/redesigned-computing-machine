@@ -11,7 +11,7 @@ document.querySelectorAll("#planner .pl-seg").forEach(function(sg){sg.querySelec
 g("plWv").textContent=ft(+W.value);g("plWr").textContent="Range for "+p.n.toLowerCase()+": "+ft(p.w[0])+" – "+ft(p.w[1]);
 g("plT").textContent=p.n+" · "+(st.style==="FSL"?"Fixed sidelite":"Full breakout");
 var o=opts(),rows=[["Frame width",ft(+W.value)],["Door opening (approx.)",op(+W.value,st.type)],["Breakout opening (approx.)",bo(p,+W.value,st.style)],["Mounting",g("plMount").value],["Threshold",g("plThr").value],["Transom",g("plTrans").checked?"Yes":"No"],["Finish",g("plFin").value],["Options",o.length?o.join(", "):"None selected"],["Header","6-1/2″ W × 7-1/2″ H"],["Max. moving weight","600 lbs total"],["Code","ANSI A156.10"]];
-g("plD").innerHTML=rows.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("");return rows}
+g("plD").innerHTML=rows.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("");slideDraw("plSvg",{kind:st.type,W:+W.value,max:p.w[1],hd:7.5,style:st.style,mount:g("plMount").value,thr:g("plThr").value,trans:g("plTrans").checked,fin:g("plFin").value,opts:o,oin:+W.value/2-(st.type==="single"?6:12),open:op(+W.value,st.type).split(" (")[0],frame:ft(+W.value),name:g("plT").textContent});return rows}
 document.querySelectorAll("#planner .pl-seg").forEach(function(sg){sg.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st[sg.dataset.k]=b.dataset.v;render()})});
 document.querySelectorAll("#planner select,#planner input").forEach(function(x){x.addEventListener("input",render)});
 document.querySelectorAll(".tag.plan[data-plan]").forEach(function(b){b.addEventListener("click",function(){var d=b.dataset.plan,id=d==="fold"?"fplanner":d==="tele"?"tplanner":"planner";["planner","fplanner","tplanner"].forEach(function(x){g(x).style.display=x===id?"":"none"});if(id==="planner"){st.type=d;render()}g(id).scrollIntoView({behavior:"smooth",block:"start"})})});
@@ -27,7 +27,7 @@ var w=+W.value,op=lerp(p.o,p.o,w,p.w),bo=lerp(p.b,p.b,w,p.w);
 document.querySelectorAll("#fplanner .pl-seg button").forEach(function(b){b.classList.toggle("on",b.dataset.v===st.type)});
 g("fWv").textContent=ft(w);g("fWr").textContent="Range for "+p.n.toLowerCase()+": "+ft(p.w[0])+" – "+ft(p.w[1]);g("fT").textContent=p.n+" door";
 var rows=[["Frame width",ft(w)],["Door opening (approx.)",fr(op)],["Full breakout opening (approx.)",fr(bo)],["Mounting",g("fMount").value],["Finish",g("fFin").value],["Header","7.5″ H × 5.5″ D"],["Max. panel weight",p.wt],["Code","ANSI A156.10"]];
-g("fD").innerHTML=rows.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("");return rows}
+g("fD").innerHTML=rows.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("");slideDraw("fSvg",{kind:st.type==="bi"?"f2":"f1",W:w,max:p.w[1],hd:7.5,mount:g("fMount").value,thr:"",trans:false,fin:g("fFin").value,opts:[],oin:op,open:fr(op).split(" (")[0],frame:ft(w),name:p.n+" door"});return rows}
 document.querySelector("#fplanner .pl-seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.type=b.dataset.v;render()});
 ["fW","fMount","fFin"].forEach(function(i){g(i).addEventListener("input",render)});
 g("fSend").addEventListener("click",function(){var rows=render();send("Folding door planner (based on the manufacturer’s selection guide)\n"+g("fT").textContent+"\n"+rows.map(function(r){return r[0]+": "+r[1]}).join("\n"))});
@@ -44,9 +44,12 @@ document.querySelectorAll("#tplanner .pl-seg").forEach(function(sg){sg.querySele
 g("tWv").textContent=ft(w);g("tWr").textContent="Range for "+p.n.toLowerCase()+": "+ft(p.w[0])+" – "+ft(p.w[1]);
 g("tT").textContent=p.n+" · "+(st.style==="FSL"?"Fixed sidelite":"Full breakout");
 var rows=[["Frame width",ft(w)],["Door opening (approx.)",fr(lerp(p.o,w,p.w))],["Breakout opening (approx.)",fr(lerp(p.b[st.style],w,p.w))],["Mounting","Concealed"],["Threshold",g("tThr").value],["Transom",g("tTrans").checked?"Yes":"No"],["Finish",g("tFin").value],["Header","6 1/2″ W × 7 1/2″ H"],["Max. moving weight","600 lbs total"],["Code","ANSI A156.10"]];
-g("tD").innerHTML=rows.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("");return rows}
+g("tD").innerHTML=rows.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+r[1]+"</dd>"}).join("");slideDraw("tSvg",{kind:st.type,W:w,max:p.w[1],hd:7.5,style:st.style,mount:"Concealed",thr:g("tThr").value,trans:g("tTrans").checked,fin:g("tFin").value,opts:[],oin:lerp(p.o,w,p.w),open:fr(lerp(p.o,w,p.w)).split(" (")[0],frame:ft(w),name:g("tT").textContent});return rows}
 document.querySelectorAll("#tplanner .pl-seg").forEach(function(sg){sg.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st[sg.dataset.k]=b.dataset.v;render()})});
 ["tW","tThr","tTrans","tFin"].forEach(function(i){g(i).addEventListener("input",render)});
 g("tSend").addEventListener("click",function(){var rows=render();send("Telescopic sliding door planner (based on the manufacturer’s telescopic selection guide)\n"+g("tT").textContent+"\n"+rows.map(function(r){return r[0]+": "+r[1]}).join("\n"))});
 render()})();
+/* links such as ?plan=tele open the matching planner */
+var q=(location.search.match(/[?&]plan=(single|bi|tele|fold)\b/)||[])[1];
+if(q)window.addEventListener("load",function(){var b=document.querySelector('.tag.plan[data-plan="'+q+'"]');if(b)b.click()});
 })();
